@@ -642,7 +642,7 @@ Un imprenditore che lavora 60 ore a settimana non è più produttivo di uno che 
   <label style="font-size:.9rem">Ore su task operativi / settimana</label>
   <input type="number" id="calc-ops" placeholder="es. 30" value="" oninput="calcROI()" style="background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;border-radius:6px;font-family:'DM Sans',sans-serif;">
   <label style="font-size:.9rem">Costo stack AI (€/mese)</label>
-  <input type="number" id="calc-ai" placeholder="120" value="120" oninput="calcROI()" style="background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;border-radius:6px;font-family:'DM Sans',sans-serif;">
+  <input type="number" id="calc-ai" placeholder="300" value="300" oninput="calcROI()" style="background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;border-radius:6px;font-family:'DM Sans',sans-serif;">
 </div>
 <div id="calc-results" style="background:rgba(0,255,65,.08);border:1px solid rgba(0,255,65,.2);border-radius:8px;padding:1.2rem;margin-top:1rem;display:none">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;font-size:.92rem">
@@ -1830,7 +1830,7 @@ function calcROI() {
   const rev = parseFloat(document.getElementById('calc-rev').value) || 0;
   const hrs = parseFloat(document.getElementById('calc-hrs').value) || 0;
   const ops = parseFloat(document.getElementById('calc-ops').value) || 0;
-  const ai = parseFloat(document.getElementById('calc-ai').value) || 120;
+  const ai = parseFloat(document.getElementById('calc-ai').value) || 300;
   
   if (rev > 0 && hrs > 0 && ops > 0) {
     const monthlyHrs = (hrs * 4.3).toFixed(0);
