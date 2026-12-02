@@ -82,6 +82,32 @@ body {
   color: var(--accent); background: rgba(0,255,65,.05);
   border-left-color: var(--accent);
 }
+/* Blu su nero: il link alla v1.6 non aveva colore e usava il blu del browser. */
+a.legacy-link,
+a.legacy-link:visited {
+  color: #7adfff;
+  opacity: 1;
+}
+a.legacy-link:hover,
+a.legacy-link:focus-visible {
+  color: #e7f8ff;
+}
+a.tg-join {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: #04141c;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+a.tg-join:hover,
+a.tg-join:focus-visible {
+  background: linear-gradient(135deg, #7aebff, #00c4ee);
+  color: #04141c;
+}
+a.tg-join:visited { color: #04141c; }
 .sidebar a.chapter {
   font-weight: 700; color: var(--text);
   font-size: .85rem; margin-top: .8rem;
@@ -342,6 +368,10 @@ body.light .prompt-block { background: #f0f2f5; border-color: #ccc; color: #1414
 body.light .prompt-block .copy-btn { background: var(--accent); color: #fff; }
 body.light .hero h1 { background: linear-gradient(135deg, #141414, var(--accent)); -webkit-background-clip: text; }
 body.light .sidebar { box-shadow: 2px 0 8px rgba(0,0,0,.08); }
+body.light a.legacy-link,
+body.light a.legacy-link:visited { color: #0057b8; }
+body.light a.legacy-link:hover,
+body.light a.legacy-link:focus-visible { color: #003e82; }
 body.light .step-num { color: #fff; }
 body.light .price { color: #fff; }
 body.light .price.free { color: #fff; }
@@ -526,7 +556,7 @@ body.unlocked .sidebar a.locked::after { content: ''; }
 
 <div style="background:rgba(0,255,65,.08);border:1px solid rgba(0,255,65,.25);border-radius:8px;padding:.8rem 1.2rem;margin:1rem 0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
 <span style="color:var(--accent);font-weight:700;font-size:.9rem;">Questa guida è in continuo aggiornamento</span>
-<span style="background:var(--accent);color:var(--bg);padding:.2rem .6rem;border-radius:4px;font-size:.75rem;font-weight:700;">v2.0 · 31 ottobre 2026</span> <a href="v1.6/" style="margin-left:.5rem;font-size:.75rem;opacity:.85;text-decoration:underline;">Leggi la versione di marzo 2026 (v1.6) e confronta</a>
+<span style="background:var(--accent);color:var(--bg);padding:.2rem .6rem;border-radius:4px;font-size:.75rem;font-weight:700;">v2.0 · 31 ottobre 2026</span> <a href="v1.6/" class="legacy-link" style="margin-left:.5rem;font-size:.75rem;text-decoration:underline;">Leggi la versione di marzo 2026 (v1.6) e confronta</a>
 </div>
 
 <div class="guida-gratuita-banner" style="background:rgba(0,255,65,.08);border:1px solid rgba(0,255,65,.25);border-radius:12px;padding:1.2rem 1.5rem;margin:0 0 2rem;text-align:center;">
@@ -1724,9 +1754,9 @@ Sii brutalmente onesto. Zero diplomazia.</div>
     <!-- CTA Telegram Tsunami AI -->
     <div style="max-width: 680px; margin: 3rem auto; padding: 2rem; background: linear-gradient(135deg, #0a1628 0%, #1a2744 100%); border-radius: 16px; border: 1px solid rgba(0,212,255,0.3); text-align: center;">
       <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌊</div>
-      <h3 style="color: #00d4ff; font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 700;">Entra nella Community Tsunami AI</h3>
-      <p style="color: #b0c4de; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.2rem;">Tips quotidiani, aggiornamenti sugli strumenti AI, e la possibilità di fare domande direttamente ad Alessandro. Gratis, per sempre.</p>
-      <a href="https://t.me/tsunamiaifranz" target="_blank" rel="noopener" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #00d4ff, #0099cc); color: #fff; font-weight: 700; font-size: 1rem; border-radius: 8px; text-decoration: none;">Unisciti su Telegram →</a>
+      <h3 style="color: #7adfff; font-size: 1.3rem; margin-bottom: 0.5rem; font-weight: 700;">Entra nella Community Tsunami AI</h3>
+      <p style="color: #d7e6f6; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.2rem;">Tips quotidiani, aggiornamenti sugli strumenti AI, e la possibilità di fare domande direttamente ad Alessandro. Gratis, per sempre.</p>
+      <a href="https://t.me/tsunamiaifranz" class="tg-join" target="_blank" rel="noopener">Unisciti su Telegram →</a>
     </div>
     <!-- /CTA Telegram -->
 <p style="margin-top:1.5rem;font-size:.75rem">© 2026 Tsunami AI — Tutti i diritti riservati · #FranzAIRetreat</p>
