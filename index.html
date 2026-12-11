@@ -1891,7 +1891,8 @@ function calcROI() {
 
 <script>
 // ============ INLINE EMAIL GATE LOGIC ============
-const WEBHOOK_URL = 'https://n8n-pacc.srv1478295.hstgr.cloud/webhook/guida-lead';
+// Form Brevo "Guida Agenzia AI" -> lista #10 "Prospect Guida AI". Endpoint pubblico del form (nessuna API key).
+const BREVO_FORM_URL = 'https://5f7d36ca.sibforms.com/serve/MUIFACaBkCmDhKSbKzk8oPSoWLUdX1Qnj-lXL1XDPihK2KWfYlzTNCrJROL6Z6Pg0DPBs0GsoUmveZhgX2Agzmp4LDS39dli3jn01mF7YvxLFzhzc1UYSimTbmX-35zAFIAchwmUSP-SGH_pHyMmSpy1o-mnt441p5pQoyDS42rXawAsvVEyhndW_bMtpAhMSF2UktH9XhdmSsOmQQ==?isAjax=1';
 const SHARE_URL = 'https://alessandrofranzoni.com/guida/';
 const SHARE_TEXT = 'Un imprenditore ha speso €1.702 testando ogni AI sul mercato. Ha messo tutto in una guida gratuita di 11 capitoli. Zero codice, zero fuffa — solo roba reale.';
 
@@ -1925,17 +1926,25 @@ async function unlockGuide() {
   const email = document.getElementById('gate-email').value.trim();
   const errorEl = document.getElementById('gate-error');
   const btn = document.getElementById('mid-gate-btn');
+  const btnLabel = 'SBLOCCA LA GUIDA COMPLETA →';
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.style.display = 'block';
+  }
 
   // Validazione
+  if (!name) {
+    showError('Inserisci il tuo nome.');
+    return;
+  }
   if (!email || !email.includes('@') || !email.includes('.')) {
-    errorEl.textContent = 'Inserisci un indirizzo email valido.';
-    errorEl.style.display = 'block';
+    showError('Inserisci un indirizzo email valido.');
     return;
   }
   const consent = document.getElementById('privacy-consent');
   if (!consent.checked) {
-    errorEl.textContent = 'Devi accettare la Privacy Policy per continuare.';
-    errorEl.style.display = 'block';
+    showError('Devi accettare la Privacy Policy per continuare.');
     return;
   }
   errorEl.style.display = 'none';
@@ -1944,25 +1953,35 @@ async function unlockGuide() {
   btn.textContent = 'Sblocco in corso...';
   btn.disabled = true;
 
-  // Invia al webhook (fire & forget)
-  // Usa URLSearchParams + no-cors: form-urlencoded non viene strippato dal browser
-  // (a differenza di application/json che richiede preflight CORS)
+  // Invio diretto al form Brevo (stesso endpoint usato dal form ospitato da Brevo).
+  // Lo sblocco avviene solo se Brevo conferma l'iscrizione; altrimenti si mostra l'errore.
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: new URLSearchParams({
-        name: name || 'Non fornito',
-        email: email,
-        shared_via: 'direct',
-        privacy_consent: 'true',
-        source: UTM_PARAMS.source,
-        utm_medium: UTM_PARAMS.medium,
-        utm_campaign: UTM_PARAMS.campaign,
-        timestamp: new Date().toISOString()
-      })
-    }).catch(() => {});
-  } catch(e) {}
+    const fd = new FormData();
+    fd.append('NOME', name);
+    fd.append('EMAIL', email);
+    fd.append('email_address_check', ''); // honeypot anti-bot di Brevo, deve restare vuoto
+    fd.append('locale', 'it');
+    const res = await fetch(BREVO_FORM_URL, { method: 'POST', body: fd, signal: ctrl.signal });
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok || !data || data.success !== true) {
+      let msg = 'Non siamo riusciti a registrare la tua iscrizione. Controlla i dati e riprova tra poco.';
+      if (data && data.errors && data.errors.EMAIL) msg = 'L\'indirizzo email non sembra valido. Controllalo e riprova.';
+      showError(msg);
+      btn.textContent = btnLabel;
+      btn.disabled = false;
+      return;
+    }
+  } catch (e) {
+    showError('Connessione non riuscita. Controlla la rete e riprova tra poco.');
+    btn.textContent = btnLabel;
+    btn.disabled = false;
+    return;
+  } finally {
+    clearTimeout(timer);
+  }
 
   // Sblocca
   localStorage.setItem('guida-ai-unlocked', email);
